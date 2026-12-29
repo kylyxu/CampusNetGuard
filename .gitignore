@@ -1,0 +1,45 @@
+# Local settings and credentials
+config.conf
+config.json
+.env
+.env.*
+local.properties
+keystore.properties
+key.properties
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+
+# Rust, Python and Android builds
+target/
+target-*/
+build/
+dist/
+_internal/
+__pycache__/
+*.py[cod]
+*.spec
+.venv/
+venv/
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+.gradle/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+*.apk
+*.aab
+*.exe
+*.zip
+*.log
+
+# Editor and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
