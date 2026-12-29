@@ -450,10 +450,9 @@ unsafe extern "system" fn check_proc(hwnd: HWND, msg: u32, wp: usize, lp: isize)
             InvalidateRect(hwnd, null(), 1);
             return 0;
         }
-        0x00F5 | 0x0202 => {
-            SendMessageW(GetParent(hwnd), WM_COMMAND, cid as usize, hwnd as isize);
-            return 0;
-        }
+        // Let the native button procedure finish mouse clicks. It releases
+        // mouse capture and emits BN_CLICKED; consuming WM_LBUTTONUP here
+        // leaves capture attached and sends every later click to this button.
         0x0002 => {
             SetWindowLongPtrW(hwnd, GWLP_WNDPROC, old as isize);
         }
@@ -754,15 +753,6 @@ impl Theme {
                 FG,
                 DT_LEFT,
             );
-        }
-        if draw.itemState & ODS_FOCUS != 0 {
-            let f = RECT {
-                left: rx,
-                top: ry,
-                right: rx + w,
-                bottom: ry + h,
-            };
-            DrawFocusRect(dc, &f);
         }
         RestoreDC(dc, state);
     }

@@ -263,6 +263,11 @@ impl App {
                 SendMessageW(edit, EM_SETSEL, 0, remove_chars as isize);
                 SendMessageW(edit, EM_REPLACESEL, 0, empty.as_ptr() as isize);
             }
+            // The log is a read-only edit control. Keep its caret and scroll
+            // position pinned to the newest line after every append or trim.
+            let end = GetWindowTextLengthW(edit).max(0);
+            SendMessageW(edit, EM_SETSEL, end as usize, end as isize);
+            SendMessageW(edit, WM_VSCROLL, SB_BOTTOM as usize, 0);
             SendMessageW(edit, EM_SCROLLCARET, 0, 0);
         }
     }
